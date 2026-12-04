@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RAINE: דוח המרות</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: יועץ פסיכולוגיה צרכנית ישיר, בלי פילרים, כמו דוח ביקורת שמחולק לפי חומרה.
+IDEA: תווית השקיה על עציץ: כל ממצא הוא כרטיס עם "מצב האדמה" (קריטי / חשוב / שיפור).
+PICTURE: מד "לחות המרה" בראש הדף: שלושה עמודים שמראים כמה ממצאים יש בכל רמה.
+COLOUR and TYPE: ירוק המותג #1f4a42 כשטח דומיננטי, לבן, אדום-חום לקריטי, צהוב לחשוב. Heebo.
+LAYOUT: מסקנה למעלה, 3 קריטיים, ואחר כך דף בית, דף מוצר, תוכנית עבודה, מקורות.
+*/
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1f1c);--ink:light-dark(#14211e,#e8efec);--mute:light-dark(#55635f,#a5b5b0);--brand:#1f4a42;--card:light-dark(#f3f6f5,#17302b);--line:light-dark(#dde5e2,#2a4640);--red:light-dark(#b3361f,#ff8a73);--amber:light-dark(#9a6a00,#f2c14e);--green:light-dark(#2d7a52,#7fd3a6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Heebo,Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1040px;margin:0 auto}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.1;margin:0 0 14px;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(24px,3.2vw,32px);line-height:1.15;margin:0 0 18px;font-weight:800;text-wrap:balance}
+h3{font-size:19px;margin:0 0 6px;font-weight:700}
+p{margin:0 0 12px;max-width:70ch}
+.hero{background:var(--brand);color:#f1f7f4}
+.hero p{color:#cfe1db;font-size:17px}
+.heroGrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:end}
+.meter{display:flex;gap:14px;align-items:flex-end;height:210px}
+.col{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end}
+.bar{width:100%;border-radius:10px 10px 4px 4px;display:flex;align-items:flex-start;justify-content:center;padding-top:8px;font-weight:800;font-size:26px;color:#0f1f1c}
+.col span{font-size:14px;color:#cfe1db}
+.verdict{margin-top:22px;padding:16px 18px;border-radius:12px;background:rgba(255,255,255,.08);font-size:16px}
+.nav{display:flex;gap:8px;overflow-x:auto;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+.nav a{flex:none;color:var(--ink);text-decoration:none;padding:8px 14px;border-radius:999px;background:var(--card);font-size:14px;font-weight:500}
+@media(min-width:900px){.nav{position:sticky;top:0;z-index:5}}
+.f{border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:14px;background:var(--bg)}
+.f .tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;margin-bottom:8px}
+.crit .tag{background:light-dark(#fbe3dd,#3b1a13);color:var(--red)}
+.imp .tag{background:light-dark(#fbf0d2,#3a2e0c);color:var(--amber)}
+.win .tag{background:light-dark(#dff2e7,#13362a);color:var(--green)}
+.crit{border-inline-start:5px solid var(--red)}
+.f dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:10px 0 0}
+.f dt{font-weight:700;color:var(--mute);font-size:14px;padding-top:2px}
+.f dd{margin:0}
+.psy{font-size:14px;color:var(--mute);margin-top:8px}
+.alt{background:var(--card)}
+.good{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:22px}
+.good div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15px}
+.good b{display:block;color:var(--green)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:start;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:700}
+.copy{background:var(--card);border-radius:10px;padding:12px 14px;margin:8px 0;font-weight:500}
+ol li,ul li{margin-bottom:6px}
+.src a{color:var(--brand);word-break:break-word}
+:root[data-theme=dark] .src a{color:#7fd3a6}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .src a{color:#7fd3a6}}
+.small{font-size:14px;color:var(--mute)}
+@media(max-width:700px){.heroGrid{grid-template-columns:1fr}.meter{height:160px}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;font-weight:700;color:var(--mute)}.stack td:empty{display:none}.f dl{grid-template-columns:1fr}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band hero">
+ <div class="wrap heroGrid">
+  <div>
+   <p style="margin-bottom:6px;font-weight:500">בדיקת פסיכולוגיה צרכנית · RAINE · דצמבר 2026</p>
+   <h1>האתר בנוי טוב, אבל 3 דברים עלולים לשבור את האמון ואת המכירה</h1>
+   <p>בדקתי את דף הבית ואת דף המוצר של בקר ההשקיה במובייל, ישירות מהתבנית "RAINE 2026 v4" ומנתוני החנות. המבנה, ההבטחה המרכזית וההסרה של הסיכון חזקים. הבעיות הן באמינות: ביקורות שלא קיימות, מחיר מקורי שצריך לבדוק, וחנות שאולי בכלל לא פתוחה לקנייה.</p>
+   <div class="verdict"><b>קודם כול:</b> לפני שמוציאים עוד שקל על פרסום, צריך לסגור את 3 הממצאים הקריטיים. כל השאר משפר המרה. הקריטיים קובעים אם בכלל תהיה המרה.</div>
+  </div>
+  <div class="meter" aria-label="מספר ממצאים לפי חומרה">
+   <div class="col"><div class="bar" style="height:38%;background:#ff8a73">3</div><span>קריטי</span></div>
+   <div class="col"><div class="bar" style="height:100%;background:#f2c14e">8</div><span>חשוב</span></div>
+   <div class="col"><div class="bar" style="height:75%;background:#7fd3a6">6</div><span>שיפור מהיר</span></div>
+  </div>
+ </div>
+</header>
+
+<nav class="nav scroll" aria-label="ניווט">
+ <a href="#critical">קריטי</a><a href="#home">דף הבית</a><a href="#pdp">דף מוצר</a><a href="#ai">2026 ו-AI</a><a href="#plan">תוכנית עבודה</a><a href="#sources">מקורות</a>
+</nav>
+
+<section class="band" id="critical"><div class="wrap">
+ <h2>3 ממצאים קריטיים: לתקן השבוע</h2>
+
+ <article class="f crit"><span class="tag">קריטי 1</span>
+  <h3>"4.7 (400 ביקורות)" מוצג, אבל אין ביקורות באתר</h3>
+  <p>הדירוג מופיע בבאנר של דף הבית ומתחת לכותרת בדף המוצר. אבל באתר אין אפליקציית ביקורות מותקנת, אין למוצר נתוני דירוג, ואין בדף אף ביקורת לקריאה. בחנות רשומות 4 הזמנות בסך הכול.</p>
+  <dl>
+   <dt>למה זה הורס</dt><dd>גולש שלוחץ על הכוכבים ולא מוצא כלום מרגיש שעבדו עליו, ותחושה כזו מורידה את האמון בכל שאר ההבטחות בדף (40 יום, אחריות). חוץ מזה, הצגת ביקורות שלא קיימות היא מצג מטעה לפי חוק הגנת הצרכן, ופלטפורמות הפרסום אוסרות על זה.</dd>
+   <dt>מה לעשות</dt><dd>להסיר עכשיו את שורת הכוכבים משני הדפים. להתקין אפליקציית ביקורות (Judge.me או Loox, יש להן מסלול חינמי). לבקש ביקורת עם תמונה מ-4 הלקוחות הקיימים בוואטסאפ. עד שיש 5 ביקורות או יותר, לשים במקום הכוכבים: "מוצר חדש בישראל · 40 יום ניסיון בבית".</dd>
+  </dl>
+  <p class="psy">עיקרון: עקביות ואמינות. הוכחה חברתית עובדת רק כשאפשר לאמת אותה. ב-2026 לקוחות רגישים במיוחד לתוכן שנראה מזויף.</p>
+ </article>
+
+ <article class="f crit"><span class="tag">קריטי 2</span>
+  <h3>החנות במסלול "Pause and Build": ייתכן שאי אפשר לקנות בכלל</h3>
+  <p>Shopify מדווחת שהחנות במסלול Pause and Build. במסלול הזה הקופה סגורה ללקוחות, כך שכל קליק ממודעה לא יכול להפוך להזמנה.</p>
+  <dl>
+   <dt>מה לעשות</dt><dd>לעבור למסלול בתשלום (Basic מספיק) לפני שמפעילים קמפיינים, ולבצע הזמנת ניסיון אמיתית מהטלפון עד דף התודה.</dd>
+  </dl>
+ </article>
+
+ <article class="f crit"><span class="tag">קריטי 3</span>
+  <h3>מחיר "לפני": 499 ₪ ותג "חוסכים 121 ₪". צריך לוודא שזה מחיר אמיתי</h3>
+  <p>בדף המוצר מופיע מחיר מחוק של 499 ₪, ובחבילה מחיר מחוק של 548 ₪. עיגון מחיר עובד מצוין, אבל רק אם המוצר באמת נמכר במחיר הזה. מחיר מקורי שלא היה קיים נחשב מצג מטעה.</p>
+  <dl>
+   <dt>מה לעשות</dt><dd>אם המוצר לא נמכר ב-499 ₪, להוריד את המחיר המחוק ולעגן בדרך אחרת: "שווי הערכה" (כמה עולים בנפרד הבקר, החיישן, 15 הטפטפות והצינור), או השוואה למחיר שכירת שכן/גנן לשבועיים.</dd>
+  </dl>
+  <p class="psy">עיקרון: עיגון (Anchoring). עוגן אמיתי חזק מעוגן מנופח, וגם לא חושף אתכם לתלונות.</p>
+ </article>
+</div></section>
+
+<section class="band alt" id="home"><div class="wrap">
+ <h2>דף הבית</h2>
+ <div class="good">
+  <div><b>כותרת מעולה</b>"נוסעים. הצמחים נשארים ירוקים." מדברת על התוצאה ולא על המוצר. להשאיר.</div>
+  <div><b>בעיה מוכרת</b>3 הכרטיסים "חופשה / שרב / שכחה" מזהים את הכאב תוך שנייה.</div>
+  <div><b>הסרת סיכון</b>40 יום ניסיון, אחריות 12 חודשים, וואטסאפ אישי. בדיוק מה שמרגיע קונה ישראלי.</div>
+ </div>
+
+ <article class="f imp"><span class="tag">חשוב</span>
+  <h3>הסרטונים מוצגים כמסך שחור עם 0:00</h3>
+  <p>בגלריית "רואים את זה עובד" (וגם בדף המוצר) הסרטונים נטענים בלי תמונה מקדימה, אז הם נראים שבורים. ב-2026 וידאו הוא ההוכחה החזקה ביותר לכך שהמוצר עובד, וכרגע הוא דווקא פוגע.</p>
+  <dl><dt>מה לעשות</dt><dd>להוסיף לכל סרטון תמונה מקדימה (poster). את הסרטון הראשון להחליף בלופ אנכי קצר של 8 עד 15 שניות, מושתק ומתנגן אוטומטית: טפטפת מטפטפת והחיישן ננעץ באדמה. את מדריך ההתקנה המלא (4:57) להשאיר רק מאחורי כפתור.</dd></dl>
+ </article>
+
+ <article class="f imp"><span class="tag">חשוב</span>
+  <h3>תמונות האווירה בקולאז' נראות כמו תמונות שנוצרו ב-AI</h3>
+  <p>בגריד 3×3 יש משאית RAINE על רקע מגדלי תל אביב, קופסאות ממותגות בכל פינה ומרפסות מושלמות. ייתכן שזה צולם, אבל זה נראה מבוים. קונים ב-2026 מזהים את זה מהר ומורידים אמינות.</p>
+  <dl><dt>מה לעשות</dt><dd>להחליף ב-6 תמונות אמיתיות, גם אם צולמו בטלפון: מרפסת של לקוח, הבקר על קיר אמיתי, דלי עם צינור. תמונות UGC מלקוחות עדיפות תמיד.</dd></dl>
+  <p class="psy">עיקרון: אותנטיות. "מושלם מדי" מעורר חשד, ו"אמיתי" מעורר אמון.</p>
+ </article>
+
+ <article class="f imp"><span class="tag">חשוב</span>
+  <h3>שני שמות מותג: RAINE ו-GANI MP205</h3>
+  <p>הלקוח קורא "RAINE" בלוגו ו-"בקר GANI MP205" בטקסט, ב-FAQ ובאנימציות. הוא מתבלבל ("מי היצרן?"), ויותר מזה, מקבל שם דגם מדויק לחפש בעלי אקספרס ולהשוות מחיר.</p>
+  <dl><dt>מה לעשות</dt><dd>לקרוא למוצר בשם שלכם, למשל "בקר RAINE", בכל הטקסטים והתמונות. את שם הדגם להשאיר רק בטבלת המפרט, אם בכלל.</dd></dl>
+ </article>
+
+ <article class="f imp"><span class="tag">חשוב</span>
+  <h3>הדף ארוך מדי וחוזר על עצמו (כ-7,900 פיקסלים במובייל)</h3>
+  <p>בלוק "40 יום ניסיון" ובלוק "שאלות נפוצות" מופיעים בדף הבית וגם בדף המוצר. "מה יש בקופסה" והסרטונים מופיעים פעמיים. גולש שגולל ורואה שוב אותו תוכן מפסיק לקרוא.</p>
+  <dl><dt>מה לעשות</dt><dd>דף הבית צריך לספר סיפור קצר: הבטחה ← בעיה ← 3 שלבים ← הוכחה (ביקורות או וידאו) ← מי אנחנו ← כפתור קנייה. את "מה בקופסה" ואת שאלות ההתקנה להעביר לדף המוצר בלבד.</dd></dl>
+ </article>
+
+ <article class="f win"><span class="tag">שיפור מהיר</span>
+  <h3>להוסיף מחיר וטווח הגעה בראש הדף</h3>
+  <p>מתחת לכפתור "קנו עכשיו" להוסיף שורה כמו "378 ₪ · מגיע תוך 2–4 ימי עסקים". זה מוריד את הצורך ללחוץ רק כדי לבדוק כמה זה עולה.</p>
+ </article>
+ <article class="f win"><span class="tag">שיפור מהיר</span>
+  <h3>"מי אנחנו": להראות פנים אמיתיות</h3>
+  <p>תמונה של המייסד או המייסדת עם שם פרטי, וחתימה במקום "צוות RAINE". עסק ישראלי קטן עם פנים הוא היתרון התחרותי הכי חזק שלכם מול עלי אקספרס.</p>
+ </article>
+ <article class="f win"><span class="tag">שיפור מהיר</span>
+  <h3>זווית עונתית: מתנה לחנוכה ותכנון לפסח</h3>
+  <p>בדצמבר אנשים נוסעים פחות, אז כדאי להוסיף באנר "מתנה לאוהבי צמחים", ומפברואר לעבור ל"מתכננים טיסה לפסח?". אותו מוצר, אבל טריגר רלוונטי לזמן.</p>
+ </article>
+</div></section>
+
+<section class="band" id="pdp"><div class="wrap">
+ <h2>דף המוצר: בקר השקיה + ערכת טפטוף</h2>
+ <div class="good">
+  <div><b>מעל הקפל</b>תמונה ברורה, 4 יתרונות עם וי ואייקוני אמון. בנוי נכון.</div>
+  <div><b>חבילת "הכי משתלם"</b>"+20 ₪ בלבד" עם בחירה מראש של החבילה היא אפקט פיתיון (Decoy) מצוין.</div>
+  <div><b>גלריה</b>13 מדיות, כולל "איך זה עובד" ו"לפני ואחרי חופשה". חזק.</div>
+ </div>
+
+ <article class="f imp"><span class="tag">חשוב</span>
+  <h3>חסר המידע שהכי מפחיד את הלקוח: "כמה מים צריך לשבועיים?"</h3>
+  <p>הפחד האמיתי הוא לחזור מחופשה ולמצוא צמחים מתים (שנאת הפסד). אף מקום בדף לא אומר כמה ליטרים צריך לכמה ימים ולכמה עציצים.</p>
+  <dl><dt>מה לעשות</dt><dd>להוסיף מחשבון קטן או טבלה: "5 עציצים × 14 יום ≈ X ליטר. דלי של 20 ליטר מספיק". זה הממיר הכי חזק שחסר כרגע. את הנתונים צריך למלא לפי בדיקות שלכם (קצב הזרימה הוא 400 מ״ל לדקה).</dd></dl>
+ </article>
+
+ <article class="f imp"><span class="tag">חשוב</span>
+  <h3>אין תאריך הגעה ליד כפתור הקנייה</h3>
+  <p>זמן המשלוח מופיע רק בתוך שאלה נפוצה סגורה. ב-2026 תאריך הגעה מפורש ליד הכפתור הוא אחד הגורמים שהכי מעלים המרה.</p>
+  <div class="copy">"הזמינו היום, יגיע עד יום ג׳ 8.12 · משלוח חינם עד הבית"</div>
+ </article>
+
+ <article class="f imp"><span class="tag">חשוב</span>
+  <h3>תשלומים, Bit וכפתור קנייה דביק במובייל</h3>
+  <ul>
+   <li><b>תשלומים:</b> ב-378 ₪ קונה ישראלי מחפש "3 תשלומים ללא ריבית". להציג את זה מתחת למחיר.</li>
+   <li><b>Bit:</b> לא מופיע בלוגואים של אמצעי התשלום. אם הסולק תומך, להוסיף.</li>
+   <li><b>כפתור דביק:</b> אחרי שגוללים מתחת ל"הוסיפו לעגלה" צריך פס קבוע בתחתית המסך עם מחיר וכפתור. בבדיקה לא ראיתי כזה. כדאי לוודא בטלפון.</li>
+  </ul>
+ </article>
+
+ <article class="f imp"><span class="tag">חשוב</span>
+  <h3>שאלות נפוצות: חסרות ההתנגדויות האמיתיות</h3>
+  <p>להוסיף ל-FAQ את השאלות שקונים באמת חוששים מהן:</p>
+  <ul>
+   <li>מה קורה אם הסוללה נגמרת באמצע החופשה?</li>
+   <li>יכולה להיות הצפה או דליפה על המרפסת או הפרקט?</li>
+   <li>מתאים גם לעציצים בתוך הבית? ולסוקולנטים?</li>
+   <li>במסגרת 40 הימים, מי משלם על משלוח ההחזרה?</li>
+  </ul>
+ </article>
+
+ <article class="f win"><span class="tag">שיפור מהיר</span>
+  <h3>לקצר את הכותרת</h3>
+  <p>"בקר השקיה אוטומטי + ערכת טפטוף עם חיישן לחות" נפרסת על 2 שורות. עדיף "בקר השקיה לחופשה, עם חיישן לחות", ואת "ערכת טפטוף" להשאיר בבחירת החבילה.</p>
+ </article>
+ <article class="f win"><span class="tag">שיפור מהיר</span>
+  <h3>אייקון הנגישות מסתיר את הגלריה</h3>
+  <p>הכפתור של UserWay יושב על תמונות המוצר ועל תמונות "איך זה עובד" בצד שמאל. אפשר להזיז אותו לפינה התחתונה.</p>
+ </article>
+ <article class="f win"><span class="tag">שיפור מהיר</span>
+  <h3>אפסייל אחרי הקנייה עם Selleasy</h3>
+  <p>האפליקציה כבר מותקנת. אפשר להציע בדף התודה את ערכת ההרחבה (49 ₪) "לעוד 10 עציצים" בלחיצה אחת. מי שכבר קנה קונה עוד בקלות.</p>
+ </article>
+</div></section>
+
+<section class="band alt" id="ai"><div class="wrap">
+ <h2>מה השתנה ב-2026 ואיך זה נוגע לכם</h2>
+ <table class="stack">
+  <thead><tr><th>מגמה</th><th>מה המחקר אומר</th><th>מה לעשות אצלכם</th></tr></thead>
+  <tbody>
+   <tr><td>קניות דרך AI</td><td>לפי Shopify (רבעון 1 2026), ההזמנות שהגיעו מכלי AI גדלו פי 13 בשנה, ומבקרים כאלה ממירים ב-49% יותר בדף מוצר.</td><td>לכתוב מפרט מלא כנתונים מובנים (Metafields): ליטרים, זרימה, סוללה ו-IP65. כשיהיו ביקורות אמיתיות, הן ייכנסו לנתונים שכלי ה-AI קוראים.</td></tr>
+   <tr><td>מובייל</td><td>כ-70% מהתנועה מגיעה מהנייד, אבל המובייל ממיר רק 1.2% לעומת 1.9% בדסקטופ.</td><td>כפתור קנייה דביק, דף קצר יותר וסרטונים אנכיים.</td></tr>
+   <tr><td>חוויית דף מוצר</td><td>לפי Baymard (מרץ 2026) רק 48% מהאתרים המובילים מקבלים ציון "סביר" ומעלה. 56% מהגולשים מתחילים מהתמונות.</td><td>הגלריה שלכם כבר חזקה. נשאר להוסיף וידאו עם תמונה מקדימה ותאריך הגעה.</td></tr>
+   <tr><td>הוכחה חברתית</td><td>ביקורות ואמון עובדים הכי טוב כשהם ממוקמים ליד נקודת ההחלטה (המחיר והכפתור).</td><td>ביקורות אמיתיות עם תמונה מתחת לבחירת החבילה, לא בתחתית הדף.</td></tr>
+  </tbody>
+ </table>
+ <p class="small" style="margin-top:12px">חלק מהמספרים מגיעים מבלוגים של חברות שירות, ולכן הם מצביעים על כיוון ולא מבטיחים תוצאה. הנתונים של Shopify ו-Baymard הם המקורות החזקים ביותר כאן.</p>
+</div></section>
+
+<section class="band" id="plan"><div class="wrap">
+ <h2>תוכנית עבודה לפי סדר</h2>
+ <table class="stack">
+  <thead><tr><th>מתי</th><th>משימה</th><th>השפעה</th></tr></thead>
+  <tbody>
+   <tr><td>היום</td><td>לעבור ממסלול Pause and Build ולבצע הזמנת ניסיון</td><td>בלי זה אין מכירות</td></tr>
+   <tr><td>היום</td><td>להסיר את "4.7 (400 ביקורות)" משני הדפים</td><td>אמון והגנה משפטית</td></tr>
+   <tr><td>השבוע</td><td>לבדוק את המחיר המחוק 499/548 ולהחליף אם צריך</td><td>אמון והגנה משפטית</td></tr>
+   <tr><td>השבוע</td><td>להתקין אפליקציית ביקורות ולבקש מ-4 הלקוחות</td><td>הוכחה חברתית אמיתית</td></tr>
+   <tr><td>השבוע</td><td>תמונות מקדימות לסרטונים ולופ אנכי קצר</td><td>הוכחה שהמוצר עובד</td></tr>
+   <tr><td>שבועיים</td><td>תאריך הגעה, תשלומים וכפתור דביק בדף המוצר</td><td>המרה במובייל</td></tr>
+   <tr><td>שבועיים</td><td>מחשבון מים ושאלות נפוצות שעונות על ההתנגדויות</td><td>הורדת חרדה</td></tr>
+   <tr><td>חודש</td><td>שם מותג אחיד, תמונות אמיתיות וקיצור דף הבית</td><td>אמינות ומיתוג</td></tr>
+   <tr><td>חודש</td><td>מפרט כנתונים מובנים ואפסייל בדף התודה</td><td>תנועה מ-AI וערך הזמנה ממוצע</td></tr>
+  </tbody>
+ </table>
+ <p class="small" style="margin-top:14px">נבדקו: דף הבית ודף המוצר במובייל (390px), מהתבנית הפעילה "RAINE 2026 v4", ונתוני המוצרים, האפליקציות וההזמנות ב-Shopify. לא נבדקו העגלה והקופה, כי הקופה סגורה במסלול הנוכחי.</p>
+</div></section>
+
+<section class="band alt src" id="sources"><div class="wrap">
+ <h2>מקורות</h2>
+ <ul>
+  <li><a href="https://baymard.com/research-articles/current-state-ecommerce-product-page-ux">Baymard: Current State of Product Page UX (2026)</a></li>
+  <li><a href="https://baymard.com/learn/ecommerce-cro">Baymard: E-Commerce CRO tips</a></li>
+  <li><a href="https://www.shopify.com/enterprise/blog/ai-search-insights">Shopify: AI search insights</a></li>
+  <li><a href="https://www.bloomreach.com/en/blog/shopify-conversion-rate-optimization">Bloomreach: Shopify CRO strategies</a></li>
+  <li><a href="https://vwo.com/blog/ecommerce-product-page-best-practices/">VWO: Product page best practices 2026</a></li>
+  <li><a href="https://www.convertcart.com/blog/shopify-cro">Convertcart: Shopify CRO</a></li>
+  <li><a href="https://instant.so/blog/7-ecommerce-homepage-design-best-practices-for-2026">Instant: Homepage best practices 2026</a></li>
+  <li><a href="https://www.optimonk.com/top-cro-statistics">OptiMonk: CRO statistics 2026</a></li>
+ </ul>
+</div></section>
+
+</body>
+</html>
