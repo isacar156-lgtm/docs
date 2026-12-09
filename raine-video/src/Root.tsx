@@ -1,5 +1,6 @@
 import {Composition} from 'remotion';
 import {RaineAd} from './RaineAd';
+import {RaineWindowAd} from './RaineWindowAd';
 import {WindowDemo} from './WindowDemo';
 
 export const RemotionRoot: React.FC = () => {
@@ -17,6 +18,14 @@ export const RemotionRoot: React.FC = () => {
         id="WindowDemo"
         component={WindowDemo}
         durationInFrames={300}
+        fps={30}
+        width={1280}
+        height={720}
+      />
+      <Composition
+        id="RaineWindowAd"
+        component={RaineWindowAd}
+        durationInFrames={540}
         fps={30}
         width={1280}
         height={720}
