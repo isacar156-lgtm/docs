@@ -1,0 +1,24 @@
+name: Checks
+
+# Runs scripts/check.sh on every PR. No job condition and no secrets (a skipped job counts as passed).
+on:
+  pull_request:
+    branches: ["**"]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: scripts/check.sh
+        run: bash scripts/check.sh

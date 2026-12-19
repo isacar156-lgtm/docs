@@ -1,0 +1,7 @@
+# Files that decide what passes or what gets published.
+/.github/         @isacar156-lgtm
+/.claude/         @isacar156-lgtm
+/scripts/check.sh @isacar156-lgtm
+/docs.json        @isacar156-lgtm
+/REVIEW.md        @isacar156-lgtm
+/AGENTS.md        @isacar156-lgtm
