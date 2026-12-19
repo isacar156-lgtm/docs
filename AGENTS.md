@@ -11,6 +11,7 @@
 - Configuration lives in `docs.json`
 - Run `mint dev` to preview locally
 - Run `mint broken-links` to check links
+- Run `bash scripts/check.sh` before opening a PR (valid docs.json, navigation pages exist, no broken links). It runs automatically in cloud sessions (Stop hook) and in CI.
 
 ## Terminology
 
